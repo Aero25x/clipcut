@@ -1,0 +1,56 @@
+services:
+  clipcut:
+    build:
+      context: .
+      args:
+        WITH_WHISPER: "${WITH_WHISPER:-0}"
+    image: clipcut:local
+    user: "${CLIPCUT_UID:-1000}:${CLIPCUT_GID:-1000}"
+    ports:
+      - "127.0.0.1:8765:8765"                              # editor: this computer only
+      - "${CLIPCUT_LAN_IP:-127.0.0.1}:8766:8766"           # phone upload page (token-protected), Wi-Fi IP only
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CLIPCUT_DATA: /data
+      HF_HOME: /data/cache
+      HOME: /tmp
+      CLIPCUT_LAN_IP: "${CLIPCUT_LAN_IP:-}"
+      CLIPCUT_HOST_DIR: "${CLIPCUT_HOST_DIR:-}"   # set by ./run, shown in the app for the AI connection command
+      CLIPCUT_RENDER_GRAPHICS: "${CLIPCUT_RENDER_GRAPHICS:-0}"   # 1 = bake graphics via the render container (--profile render)
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"   # only this one variable is passed, never the whole .env
+    volumes: ["./data:/data"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 3g
+    cpus: 2
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8765/api/health', timeout=3)"]
+      interval: 30s
+
+  render:                      # draws the graphics into the final video (headless Chromium + ffmpeg), no published ports. UNFINISHED: off by default (docker compose --profile render up)
+    profiles: [render]
+    build: ./render
+    image: clipcut-render:local
+    user: "${CLIPCUT_UID:-1000}:${CLIPCUT_GID:-1000}"
+    environment:
+      CLIPCUT_DATA: /data
+      CLIPCUT_URL: http://clipcut:8765
+      HOME: /tmp
+      RENDER_WORKERS: "${RENDER_WORKERS:-6}"   # parallel Chromium pages that draw the graphics frames
+    volumes: ["./data:/data"]
+    depends_on: [clipcut]
+    read_only: true
+    tmpfs: ["/tmp:size=8g,exec"]
+    shm_size: 2g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 2048
+    mem_limit: 12g
+    cpus: 10
+    restart: unless-stopped

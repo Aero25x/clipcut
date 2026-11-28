@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# start clipcut in a hardened container: ./run  (WITH_WHISPER=1 ./run for local STT)
+cd "$(dirname "$0")" && mkdir -p data
+export WITH_WHISPER=${WITH_WHISPER:-1}  # local speech-to-text works out of the box (no API key)
+export CLIPCUT_HOST_DIR="$PWD"   # shown in the app as the ready-to-paste "connect your AI" command
+export CLIPCUT_UID=$(id -u) CLIPCUT_GID=$(id -g)
+# Wi-Fi/LAN address for the phone-upload page (empty = disabled)
+export CLIPCUT_LAN_IP=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}')
+echo "Phone upload: ${CLIPCUT_LAN_IP:-off (no network)}"
+exec docker compose up --build "$@"

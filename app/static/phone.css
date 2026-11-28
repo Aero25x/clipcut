@@ -1,0 +1,28 @@
+:root{--bg:#f4f4ef;--ink:#111;--muted:#5f5f5a;--lime:#d9f24a;--line:#d9d9d0;--ok:#2f9e57;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0d;--ink:#f1f1ea;--muted:#b4b4ab;--line:#2b2b28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:480px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:8px 0 22px}
+mark{background:var(--lime);color:#111;padding:0 .15em;border-radius:6px}
+.tag{font:600 12px ui-monospace,monospace;letter-spacing:.12em;color:var(--muted);margin:0}
+.pick{display:block;text-align:center;background:var(--lime);color:#111;font-weight:700;border:2px solid #111;border-radius:999px;padding:18px;box-shadow:4px 4px 0 #111;font-size:19px}
+.pick:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+.banner{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:18px;color:var(--muted)}
+.banner.ok{background:var(--lime);color:#111;border-color:#111;padding:26px 18px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.banner.ok b{font-size:22px}.banner.warn{color:var(--bad);border-color:var(--bad)}
+.check{width:56px;height:56px;border-radius:50%;background:#111;position:relative;margin-bottom:6px}
+.check::after{content:"";position:absolute;left:19px;top:11px;width:13px;height:25px;border:solid var(--lime);border-width:0 5px 5px 0;transform:rotate(45deg);animation:draw .5s .15s both}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+@keyframes draw{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
+ul{list-style:none;padding:0;margin:22px 0 10px}
+li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+li .n{word-break:break-all;font-size:15px}
+li small{color:var(--muted);font:600 13px ui-monospace,monospace;text-align:right}
+li i{grid-column:1/-1;height:5px;border-radius:9px;background:var(--line);overflow:hidden;display:block}
+li i b{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+li.ok small{color:var(--ok);font-size:18px}li.ok i b{background:var(--ok)}
+li.retry small{color:#c98600}li.retry i b{background:#c98600;animation:pulse 1s infinite}
+li.bad small{color:var(--bad)}
+@keyframes pulse{50%{opacity:.3}}
+.hint{color:var(--muted);font-size:14px;text-align:center}

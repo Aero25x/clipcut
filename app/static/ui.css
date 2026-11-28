@@ -1,0 +1,299 @@
+/* Editor-only layer: responsive fixes + motion. Linked from index.html ONLY.
+   Deliberately NOT part of app.css: app.css/app.js are hashed into the render cache key (render/worker.py),
+   so touching them throws away every cached scene. render.html does not load this file. */
+
+/* ---------- responsive fixes ---------- */
+/* `1fr` has min-content as its minimum: one long line stretched the whole page (graphics page was 1371px wide on a 768px screen) */
+@media (max-width:1000px){.tlgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.gfxpage{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.gfxlist,.gfxpage>*,.tlgrid>*{min-width:0}
+
+@media (max-width:560px){
+  .bar{gap:8px;height:58px}
+  .brand i,.brand em{display:none}                       /* "Clipcut / Editor" -> "Clipcut" */
+  #stt{min-width:0;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  h1{margin-top:34px}
+  .pagehead h1,.gfxhead h1{font-size:26px}
+  .panel{padding:16px 14px;border-radius:18px}
+  .card{padding:14px 14px}
+  /* the floating "Final video" bar covered a quarter of the phone screen: compact it */
+  .renderbar{bottom:calc(8px + env(safe-area-inset-bottom));padding:8px 8px 8px 14px;gap:8px 10px;margin-top:20px}
+  .rbinfo{display:none}
+  .renderbar{padding:8px;border-radius:999px;flex-wrap:nowrap}
+  .rbact{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;flex:1 1 auto;min-width:0;scrollbar-width:none;padding:2px 4px 6px 2px;margin-bottom:-4px}
+  .rbact::-webkit-scrollbar{display:none}
+  .rbact>*{flex:none}
+  .rbact button{padding:6px 11px;font-size:13px;white-space:nowrap}
+  .rbact button.primary{padding:9px 16px;font-size:15px}
+  .rbact>.xwrap{order:-1;margin-left:0}
+  .gbanner{flex-wrap:wrap;gap:10px}.gbanner>button{flex:none;white-space:nowrap}
+  /* dialogs become bottom sheets */
+  dialog[open]{margin:auto 0 0;width:100%;max-width:100%;max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+}
+@media (pointer:coarse){button,.btn,.chip{min-height:40px}.tblk{min-width:50px}}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media (max-width:560px){.wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}}
+img,video{max-width:100%}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+
+/* marker pen: the lime highlight in the headline is drawn left to right, then settles with a tiny tilt */
+h1 mark{background:linear-gradient(var(--lime),var(--lime)) 0 0/0% 100% no-repeat;animation:mark .9s .35s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes mark{60%{background-size:106% 100%;transform:rotate(-.8deg)}to{background-size:100% 100%;transform:rotate(-.8deg)}}
+h1 mark{display:inline-block}
+
+/* page change: blocks rise in one after another out of a blur (class set by ui.js on navigation only, not on every re-render) */
+#app.enter>*{animation:rise .65s cubic-bezier(.2,.9,.2,1) backwards}
+#app.enter>:nth-child(2){animation-delay:.06s}#app.enter>:nth-child(3){animation-delay:.12s}#app.enter>:nth-child(4){animation-delay:.18s}
+#app.enter>:nth-child(5){animation-delay:.24s}#app.enter>:nth-child(n+6){animation-delay:.3s}
+#app.enter .projects>.pcard{animation:rise .6s cubic-bezier(.2,.9,.2,1) backwards}
+#app.enter .projects>.pcard:nth-child(2){animation-delay:.1s}#app.enter .projects>.pcard:nth-child(3){animation-delay:.18s}
+#app.enter .projects>.pcard:nth-child(4){animation-delay:.26s}#app.enter .projects>.pcard:nth-child(n+5){animation-delay:.34s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}}
+@keyframes riseblur{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px)}}
+/* big editor sections: compositor-only (opacity+transform), never a blur filter over thousands of nodes */
+#app.enter.wide>*{animation-duration:.45s}
+#app.enter:not(.wide)>*,#app.enter .projects>.pcard{animation-name:riseblur}
+/* navigation feedback: a lime bar sweeps under the header while the next page loads */
+body.nav .top::before{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:35%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:navbar 1s ease-in-out infinite;z-index:1}
+@keyframes navbar{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+
+/* scroll-driven (no JS, runs off the main thread): cards tilt up into place as they enter the viewport */
+@supports (animation-timeline:view()){
+  .card:not(.landed):not(.gnew),.gfxnone{animation:reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 38%}
+  @keyframes reveal{from{opacity:0;transform:translateY(34px) rotate(.5deg) scale(.97)}}
+  /* reading progress: a lime line under the header grows with the scroll */
+  .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--lime);box-shadow:0 0 10px var(--lime);transform-origin:0 50%;transform:scaleX(0);animation:prog linear forwards;animation-timeline:scroll(root)}
+  @keyframes prog{to{transform:scaleX(1)}}
+}
+
+/* neo-brutalist press: surfaces lift on hover, the shadow slides out from behind */
+.pcard,.panel,.card{transition:transform .22s cubic-bezier(.2,1.3,.4,1),box-shadow .22s,border-color .2s,background-color .35s,color .35s}
+.pcard{position:relative;overflow:hidden}
+.pcard:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--shadow)}
+.pcard:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--shadow)}
+.pcard::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  /* dotted spotlight: a halftone grid of lime dots that fades out around the pointer */
+  background:radial-gradient(circle at center,var(--lime) 1.5px,transparent 2px) 0 0/10px 10px;
+  -webkit-mask-image:radial-gradient(85px circle at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
+  mask-image:radial-gradient(85px circle at var(--mx,50%) var(--my,50%),#000 0,rgba(0,0,0,.55) 45%,transparent 100%)}
+.pcard:hover::before{opacity:1}
+.pcard>*{position:relative}
+.pthumb{transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.pcard:hover .pthumb{transform:scale(1.09) rotate(-2deg)}
+body,.top{transition:background-color .35s,color .35s,border-color .35s}
+
+/* sheen sweeps across primary buttons */
+button.primary{position:relative;overflow:hidden}
+button.primary::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(105deg,transparent 38%,#ffffffb0 50%,transparent 62%);transform:translateX(-130%)}
+button.primary:hover:not(:disabled)::after{transform:translateX(130%);transition:transform .7s ease}
+/* the main call to action breathes while it waits */
+.renderbar button.primary{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:3px 3px 0 var(--shadow),0 0 0 7px color-mix(in srgb,var(--lime) 45%,transparent)}}
+
+/* brand + theme toggle */
+.logo{transition:transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .3s}
+.brand:hover .logo{transform:rotate(-10deg) scale(1.12);box-shadow:0 0 22px #d9f24aaa}
+#theme{transition:transform .5s cubic-bezier(.2,1.4,.4,1),background-color .3s}
+#theme:hover{transform:rotate(25deg)}#theme:active{transform:rotate(200deg) scale(.9)}
+
+/* timeline: blocks hop on hover, the open one pulses its outline */
+.tblk{transition:transform .18s cubic-bezier(.2,1.6,.4,1),border-color .15s}
+.tblk:hover{transform:translateY(-4px) rotate(-1.2deg)}
+.tblk.active:not(.landed):not(.dragging-blk){animation:actpulse 2.2s ease-in-out infinite}
+@keyframes actpulse{50%{outline-offset:4px}}
+
+/* dialogs pop out of the page; on phones they slide up as a sheet */
+dialog[open]{animation:dlg .4s cubic-bezier(.2,1.25,.35,1)}
+dialog[open]::backdrop{animation:veil .3s ease both;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+@keyframes dlg{from{opacity:0;transform:translateY(28px) scale(.94)}}
+@keyframes veil{from{opacity:0}}
+@media (max-width:560px){dialog[open]{animation:sheet .42s cubic-bezier(.2,.9,.25,1)}@keyframes sheet{from{transform:translateY(100%)}}}
+
+/* toast springs up */
+#toast{transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+}
+
+/* ---------- header: GitHub stars, AI status, guide button ---------- */
+[hidden]{display:none!important}
+.ghbtn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;transition:transform .2s cubic-bezier(.2,1.5,.4,1),border-color .2s,box-shadow .2s}
+.ghbtn:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:3px 3px 0 var(--shadow)}
+.ghbtn svg{width:18px;height:18px;flex:none}
+.ghstar{display:inline-flex;gap:4px;align-items:center;color:var(--lime-ink)}
+.ghstar b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.ghbtn:hover .ghstar{animation:starpop .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes starpop{40%{transform:scale(1.25) rotate(14deg)}}
+#aistat{cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background-color .3s,border-color .3s,transform .2s}
+#aistat::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a100;flex:none}
+#aistat.ok{background:var(--lime);color:#111;border-color:#111}
+#aistat.ok::before{background:#2f9e57;box-shadow:0 0 0 0 #2f9e5788;animation:ring 1.6s infinite}
+#aistat.warn::before{animation:p 1.2s infinite}
+#aistat:hover{border-color:var(--ink);transform:translateY(-1px)}
+#guide{font-weight:800;font-size:17px}
+@media (max-width:560px){
+  #stt{display:none}                      /* still reachable from step 3 of the guide */
+  .ghstar{display:none}
+  .ghbtn{padding:0;width:38px;justify-content:center}
+  #aistat{font-size:11px;padding:3px 10px}
+}
+@media (max-width:460px){.brand b{display:none}}
+
+/* ---------- first-run guide ---------- */
+dialog.guide{width:min(580px,94vw);padding:22px 24px 18px}
+.guide h2{font-size:26px;letter-spacing:-.03em;line-height:1.1;margin:4px 0 10px}
+.guide h2 mark{background:linear-gradient(var(--lime),var(--lime)) 0 0/100% 100% no-repeat;color:#111;padding:0 .12em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.gdots{display:flex;align-items:center;gap:0;margin-bottom:14px}
+.gdot{width:30px;height:30px;padding:0;border-radius:50%;font:700 13px ui-monospace,monospace;flex:none;position:relative;transition:background-color .3s,transform .25s cubic-bezier(.2,1.6,.4,1)}
+.gdot+.gdot{margin-left:26px}
+.gdot+.gdot::before{content:"";position:absolute;right:100%;top:50%;width:26px;height:2px;background:var(--line);transition:background-color .3s}
+.gdot.past::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:var(--ink);color:var(--lime);border-radius:50%}
+.gdot.past+.gdot::before,.gdot.on::before{background:var(--ink)}
+.gdot.on{background:var(--lime);color:#111;border:1.5px solid #111;transform:scale(1.12)}
+.gmain{min-height:330px}
+.gsub{color:var(--muted);font-size:14.5px;margin:8px 0}
+.gsub code,.ghint code,.gopts code{font:12.5px ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.ghint{color:var(--muted);font-size:13px;margin:12px 0 0}.ghint.warn{color:var(--danger)}
+.gflow{list-style:none;counter-reset:g;padding:0;margin:14px 0 6px}
+.gflow li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:8px 0}
+.gflow li::before{content:counter(g);grid-row:1/3;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#111;font-weight:700;display:grid;place-items:center;border:1.5px solid #111}
+.gflow small,.gopts small{color:var(--muted);font-size:13.5px;display:block}
+.gopts{list-style:none;padding:0;margin:10px 0 12px;display:grid;gap:8px}
+.gopts li{border:1px solid var(--line);border-radius:14px;padding:9px 14px;background:var(--bg)}
+.gcode{position:relative;margin:6px 0 10px}
+.gcode pre{margin:0;padding:12px 76px 12px 14px;border-radius:14px;background:#111;color:var(--lime);font:12.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;overflow:visible;user-select:all}
+.gcopy{position:absolute;right:8px;top:8px;background:var(--lime);color:#111;border:1.5px solid #111;transition:background-color .2s}
+.gcopy.done{background:#fff}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.gtab{padding:5px 14px;font-size:13px}.gtab.on{background:var(--lime);color:#111;border-color:#111}
+.gpill{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;margin-top:12px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted);transition:border-color .3s,color .3s}
+.gpill i{width:9px;height:9px;border-radius:50%;background:#e0a100;flex:none;animation:p 1.2s infinite}
+.gpill.on{color:var(--ink);border-color:#3aa655}.gpill.on i{background:#3aa655;animation:ring 1.4s infinite}
+.gfoot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.gfoot button{flex:none;white-space:nowrap}
+.offscreen{position:fixed;left:-9999px;top:0;opacity:0}
+@media (max-width:560px){.gfoot{position:sticky;bottom:-20px;background:var(--card);padding-bottom:6px;margin-bottom:-6px}.gfoot button{padding:8px 13px;font-size:14px}.gfoot .gnext{padding:9px 16px}.guide h2{font-size:23px}.gmain{min-height:0}.gdot+.gdot{margin-left:18px}.gdot+.gdot::before{width:18px}}
+@media (prefers-reduced-motion:no-preference){
+  .gmain.slide-r>*{animation:gin-r .45s cubic-bezier(.2,.9,.2,1) backwards}
+  .gmain.slide-l>*{animation:gin-l .45s cubic-bezier(.2,.9,.2,1) backwards}
+  .gmain>:nth-child(2){animation-delay:.05s!important}.gmain>:nth-child(3){animation-delay:.1s!important}.gmain>:nth-child(n+4){animation-delay:.15s!important}
+  @keyframes gin-r{from{opacity:0;transform:translateX(34px)}}
+  @keyframes gin-l{from{opacity:0;transform:translateX(-34px)}}
+  .guide h2 mark{background-size:0% 100%;animation:mark .8s .25s cubic-bezier(.7,0,.2,1) forwards}
+}
+
+/* ---------- AI worker status, project menu, trash, small dialogs ---------- */
+.chip.warn{color:#9a6a00;border-color:#e0a100;background:transparent}
+:root[data-theme=dark] .chip.warn{color:#f0c040;border-color:#b98500}
+#aistat.warn{color:inherit}
+#aistat.busy::before{background:#111;animation:p .8s infinite}
+.aibanner{position:sticky;top:74px;z-index:4;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:860px;margin:10px auto 0;padding:10px 16px;border:1.5px solid var(--ink);border-radius:18px;background:color-mix(in srgb,var(--lime) 35%,var(--card));font-size:14px;box-shadow:3px 3px 0 var(--shadow)}
+.aibanner[hidden]{display:none!important}
+.aib-dot{width:9px;height:9px;border-radius:50%;background:#e0a100;flex:none}
+.aibanner .grow{flex:0}.aib-text{flex:1 1 220px}
+@media (max-width:900px){.aibanner{margin:10px 14px 0}}
+.pagehead .primary{order:0}
+.pmenu{flex:none;width:34px;height:34px;font-size:18px;line-height:1;padding:0;border-radius:50%}
+.popmenu{position:absolute;z-index:30;width:190px;display:flex;flex-direction:column;padding:6px;border:1.5px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:4px 4px 0 var(--shadow)}
+.popmenu button{text-align:left;border-radius:10px;padding:8px 12px;border-color:transparent;width:100%}
+.popmenu button:hover{background:var(--bg)}
+.popmenu .danger{color:var(--danger)}
+dialog.askdlg{width:min(420px,92vw)}
+dialog.askdlg input{margin:6px 0 16px}
+.row.end{justify-content:flex-end}
+.trashbox{max-width:860px;margin:18px auto 0;border:1px dashed var(--line);border-radius:16px;padding:6px 16px;color:var(--muted)}
+.trashbox summary{padding:6px 0}
+.trashrow{padding:6px 0;border-top:1px solid var(--line)}
+.trashrow small{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.popmenu{animation:dlg .25s cubic-bezier(.2,1.4,.4,1)}}
+#toast{width:max-content;max-width:calc(100vw - 28px);text-align:center;border-radius:22px;line-height:1.35}
+@media (max-width:560px){.panel-h{flex-wrap:wrap;row-gap:8px}.panel-h .hint{flex-basis:100%;order:3;margin:0}}
+
+/* agent fan: rounded cubes at different angles */
+.afan{position:relative;height:150px;margin:2px 0 6px;display:flex;justify-content:center;align-items:center;perspective:500px}
+.atile{position:absolute;width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:#fff;
+  transform:translate(var(--x),var(--y)) rotate(var(--r));box-shadow:0 12px 26px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.14);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.atile svg{width:42px;height:42px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.atile::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.28),transparent 45%);pointer-events:none}
+.afan:hover .atile{transform:translate(calc(var(--x)*1.25),var(--y)) rotate(calc(var(--r)*1.4)) scale(1.06)}
+.atile:hover{z-index:9;transform:translate(var(--x),calc(var(--y) - 10px)) rotate(0) scale(1.18)!important}
+.atile.t0{background:linear-gradient(145deg,#d97757,color-mix(in srgb,#d97757 70%,#000));--r:-18deg;--x:-150px;--y:26px;z-index:1}
+.atile.t1{background:linear-gradient(145deg,#111,color-mix(in srgb,#111 70%,#000));--r:-9deg;--x:-76px;--y:-18px;z-index:2}
+.atile.t2{background:linear-gradient(145deg,#2f2f2f,#000);--r:0deg;--x:0px;--y:10px;z-index:5}
+.atile.t3{background:linear-gradient(145deg,#4a7cff,color-mix(in srgb,#4a7cff 70%,#000));--r:10deg;--x:76px;--y:-28px;z-index:3}
+.atile.t4{background:linear-gradient(145deg,#0fb5a6,color-mix(in srgb,#0fb5a6 70%,#000));--r:19deg;--x:150px;--y:18px;z-index:2}
+@media (prefers-reduced-motion:no-preference){
+  .atile{animation:atin .8s cubic-bezier(.2,1.3,.3,1) backwards,afl 5s ease-in-out infinite}
+  .atile.t0{animation-delay:.05s,.0s}.atile.t1{animation-delay:.12s,.6s}.atile.t2{animation-delay:.19s,1.2s}.atile.t3{animation-delay:.26s,1.8s}.atile.t4{animation-delay:.33s,2.4s}
+  @keyframes atin{from{transform:translate(0,40px) rotate(0) scale(.3);opacity:0}}
+  @keyframes afl{50%{translate:0 -5px}}
+}
+@media (max-width:560px){.afan{transform:scale(.8);height:120px}}
+.atile svg{width:40px;height:40px}
+
+/* other takes: wrap into a tidy grid instead of a sideways scrollbar */
+.altrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;overflow:visible;padding-bottom:0}
+.altrow>*{min-width:0;width:auto;max-width:none;flex:none}
+
+/* agent tiles are buttons: click one to switch the instructions below */
+button.atile{cursor:pointer;padding:0;font:inherit;color:#fff;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s,box-shadow .25s,filter .25s}
+.afan:has(.atile.on) .atile:not(.on){opacity:.55;filter:saturate(.6)}
+.atile.on{z-index:8;opacity:1;box-shadow:0 0 0 3px var(--lime),0 16px 30px -8px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.3);transform:translate(var(--x),calc(var(--y) - 14px)) rotate(0) scale(1.14)!important}
+.atile:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.gagent{display:inline-block;margin:10px 0 2px;padding:3px 12px;border-radius:999px;background:var(--lime);color:#111;font-weight:700;font-size:14px}
+:root:not([data-theme=dark]) .pcard::before{background-image:radial-gradient(circle at center,#8a9a00 1.5px,transparent 2px)}
+
+/* ===== live AI strip: you always see what your agent is doing ===== */
+.aiwork{position:sticky;top:74px;z-index:4;display:flex;align-items:center;gap:12px;max-width:860px;margin:10px auto 0;padding:10px 16px;border:1.5px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:3px 3px 0 var(--shadow);overflow:hidden}
+.aiwork[hidden]{display:none!important}
+.aiwork::before{content:"";position:absolute;left:0;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lime) 40%,transparent),transparent);transform:translateX(-100%);pointer-events:none}
+.aiwork[data-mode=busy]::before,.aiwork[data-mode=queued]::before{animation:aisweep 1.8s ease-in-out infinite}
+.aiwork[data-mode=done]{background:color-mix(in srgb,var(--lime) 38%,var(--card))}
+.aiw-orb{position:relative;flex:none;width:12px;height:12px;border-radius:50%;background:#e0a100}
+.aiwork[data-mode=busy] .aiw-orb{background:var(--lime);box-shadow:0 0 0 0 var(--lime);animation:aiping 1.3s infinite}
+.aiwork[data-mode=queued] .aiw-orb{animation:aiping 1.3s infinite;box-shadow:0 0 0 0 #e0a100}
+.aiwork[data-mode=done] .aiw-orb{background:#3aa655;animation:aipop .5s cubic-bezier(.2,1.8,.4,1)}
+.aiw-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;position:relative}
+.aiw-t{font-size:14px}.aiw-s{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiw-time{position:relative;font-size:13px;color:var(--muted)}
+.aiwork.in{animation:aiin .45s cubic-bezier(.2,1.3,.35,1)}
+.aiwork.out{animation:aiout .26s ease forwards}
+@keyframes aiin{from{opacity:0;transform:translateY(-14px) scale(.97)}}
+@keyframes aiout{to{opacity:0;transform:translateY(-10px) scale(.98)}}
+@keyframes aisweep{to{transform:translateX(260%)}}
+@keyframes aiping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes aipop{from{transform:scale(.3)}}
+#aistat.busy::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:currentColor;animation:aiping 1.2s infinite}
+.aibanner:not([hidden]){animation:aiin .45s cubic-bezier(.2,1.3,.35,1)}
+
+/* ===== dialogs: closing mirrors opening ===== */
+dialog.closing{animation:dlgout .24s cubic-bezier(.4,0,.8,.4) forwards!important}
+dialog.closing::backdrop{animation:veilout .24s ease forwards!important}
+@keyframes dlgout{to{opacity:0;transform:translateY(22px) scale(.95)}}
+@keyframes veilout{to{opacity:0;backdrop-filter:blur(0)}}
+@media (max-width:560px){@keyframes dlgout{to{opacity:1;transform:translateY(105%)}}}
+
+/* ===== buttons: ripple + a signature move per button ===== */
+.ripc{overflow:hidden}
+.rip{position:absolute;width:var(--d);height:var(--d);border-radius:50%;background:currentColor;opacity:.22;pointer-events:none;transform:scale(0);animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+button:not(:disabled):active{transform:scale(.95);transition:transform .08s}
+#undoBtn:not(:disabled):active{animation:spinl .5s ease}
+#redoBtn:not(:disabled):active{animation:spinr .5s ease}
+#apBtn:not(:disabled):active{animation:wob .5s ease}
+#theme:active{animation:none}
+.icon[aria-label="Cancel"]:active{transform:rotate(90deg) scale(.9)}
+@keyframes spinl{40%{transform:rotate(-8deg) translateX(-3px)}}
+@keyframes spinr{40%{transform:rotate(8deg) translateX(3px)}}
+@keyframes wob{30%{transform:rotate(-3deg) scale(1.06)}60%{transform:rotate(2deg) scale(1.03)}}
+.cardhead button.icon:active,.card button.icon:active{transform:translateY(-3px) scale(.92)}
+
+/* ===== open/close of collapsible panels ===== */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .38s cubic-bezier(.2,.9,.2,1),opacity .3s,content-visibility .38s allow-discrete}
+  details[open]::details-content{block-size:auto;opacity:1}
+}
+details>summary{transition:color .2s}
