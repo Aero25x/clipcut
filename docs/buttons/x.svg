@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="52" viewBox="0 0 200 52" role="img" aria-label="Follow on X">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15171a"/><stop offset="1" stop-color="#3a3f45"/></linearGradient></defs>
+  <rect x="1" y="1" width="198" height="50" rx="25" fill="url(#g)" stroke="#ffffff" stroke-opacity=".18"/>
+  <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" transform="translate(20 14) scale(1)" fill="#fff"/>
+  <text x="54" y="32" fill="#fff" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700">Follow on X</text>
+</svg>

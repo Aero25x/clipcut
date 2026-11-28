@@ -11,10 +11,10 @@ It also has an MCP server built in. That means Claude Code (or any MCP client) c
 </p>
 
 <p align="center">
-  <a href="https://x.com/aero25x"><img alt="X (Twitter)" src="https://img.shields.io/badge/X-@aero25x-000000?style=for-the-badge&logo=x&logoColor=white"></a>
-  <a href="https://t.me/just_aero_official"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-just__aero__official-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
-  <a href="https://www.youtube.com/@aero25x"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-@aero25x-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
-  <a href="https://github.com/aero25x"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-aero25x-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://x.com/aero25x"><img src="docs/buttons/x.svg" alt="X (Twitter)" height="52"></a>
+  <a href="https://t.me/just_aero_official"><img src="docs/buttons/telegram.svg" alt="Telegram" height="52"></a>
+  <a href="https://www.youtube.com/@aero25x"><img src="docs/buttons/youtube.svg" alt="YouTube" height="52"></a>
+  <a href="https://github.com/aero25x"><img src="docs/buttons/github.svg" alt="GitHub" height="52"></a>
 </p>
 
 <p align="center"><img src="docs/demo-v3.gif" alt="Clipcut demo: edit video by editing text, upload from your phone, AI graphics" width="800"></p>
@@ -347,8 +347,8 @@ See `docs/skylight-study.md` for the teardown of a premium AI edit that inspired
 <p align="center"><b>Follow for updates, tips and new videos</b></p>
 
 <p align="center">
-  <a href="https://x.com/aero25x"><img alt="X (Twitter)" src="https://img.shields.io/badge/X-@aero25x-000000?style=for-the-badge&logo=x&logoColor=white"></a>
-  <a href="https://t.me/just_aero_official"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-just__aero__official-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
-  <a href="https://www.youtube.com/@aero25x"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-@aero25x-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
-  <a href="https://github.com/aero25x"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-aero25x-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://x.com/aero25x"><img src="docs/buttons/x.svg" alt="X (Twitter)" height="52"></a>
+  <a href="https://t.me/just_aero_official"><img src="docs/buttons/telegram.svg" alt="Telegram" height="52"></a>
+  <a href="https://www.youtube.com/@aero25x"><img src="docs/buttons/youtube.svg" alt="YouTube" height="52"></a>
+  <a href="https://github.com/aero25x"><img src="docs/buttons/github.svg" alt="GitHub" height="52"></a>
 </p>
