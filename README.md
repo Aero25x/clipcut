@@ -10,6 +10,15 @@ It also has an MCP server built in. That means Claude Code (or any MCP client) c
   <a href="https://github.com/Aero25x/clipcut/issues">Report a bug or ask for a feature</a>
 </p>
 
+<p align="center">
+  <a href="https://x.com/aero25x"><img alt="X (Twitter)" src="https://img.shields.io/badge/X-@aero25x-000000?style=for-the-badge&logo=x&logoColor=white"></a>
+  <a href="https://t.me/just_aero_official"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-just__aero__official-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://www.youtube.com/@aero25x"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-@aero25x-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="https://github.com/aero25x"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-aero25x-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+</p>
+
+<p align="center"><img src="docs/demo-v3.gif" alt="Clipcut demo: edit video by editing text, upload from your phone, AI graphics" width="800"></p>
+
 [![GitHub stars](https://img.shields.io/github/stars/Aero25x/clipcut?style=social)](https://github.com/Aero25x/clipcut/stargazers)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 ![Docker](https://img.shields.io/badge/runs%20in-Docker-2496ED)
@@ -332,3 +341,14 @@ See `docs/skylight-study.md` for the teardown of a premium AI edit that inspired
 - Then an inbox request `style_reference` asks Claude: `get_style_reference` (+ `sample_reference_motion` for more strips), look at every image, write the style with `save_style` (colours, fonts, caption look, ANIMATION names/durations/easing, rhythm, 8-15 literal rules) and `set_project_style`. The look and motion are copied, never logos, texts or footage.
 
 </details>
+
+---
+
+<p align="center"><b>Follow for updates, tips and new videos</b></p>
+
+<p align="center">
+  <a href="https://x.com/aero25x"><img alt="X (Twitter)" src="https://img.shields.io/badge/X-@aero25x-000000?style=for-the-badge&logo=x&logoColor=white"></a>
+  <a href="https://t.me/just_aero_official"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-just__aero__official-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://www.youtube.com/@aero25x"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-@aero25x-FF0000?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="https://github.com/aero25x"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-aero25x-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+</p>
