@@ -11,10 +11,9 @@ It also has an MCP server built in. That means Claude Code (or any MCP client) c
 </p>
 
 <p align="center">
-  <a href="https://x.com/aero25x"><img src="docs/buttons/x.svg" alt="X (Twitter)" height="52"></a>
-  <a href="https://t.me/just_aero_official"><img src="docs/buttons/telegram.svg" alt="Telegram" height="52"></a>
-  <a href="https://www.youtube.com/@aero25x"><img src="docs/buttons/youtube.svg" alt="YouTube" height="52"></a>
-  <a href="https://github.com/aero25x"><img src="docs/buttons/github.svg" alt="GitHub" height="52"></a>
+  <a href="https://x.com/aero25x"><img src="docs/buttons/x.svg" alt="X (Twitter)" height="38"></a>
+  <a href="https://t.me/just_aero_official"><img src="docs/buttons/telegram.svg" alt="Telegram" height="38"></a>
+  <a href="https://www.youtube.com/@aero25x"><img src="docs/buttons/youtube.svg" alt="YouTube" height="38"></a>
 </p>
 
 <p align="center"><img src="docs/demo-v3.gif" alt="Clipcut demo: edit video by editing text, upload from your phone, AI graphics" width="800"></p>
@@ -76,6 +75,8 @@ git clone https://github.com/Aero25x/clipcut.git clipcut && cd clipcut
 ```
 
 The first time you open it, a short guide walks you through four things: what Clipcut does, how to connect your AI agent (there is a command you can copy), voice detection, and your first video.
+
+<p align="center"><img src="docs/onboarding.gif" alt="Clipcut first-run guide: connect your AI agent, pick voice detection, make your first video" width="800"></p>
 
 Two optional extras. Copy `.env.example` to `.env` and add `ELEVENLABS_API_KEY` if you want ElevenLabs Scribe for speech-to-text. Add `OPENROUTER_API_KEY` if you want AI-written YouTube text and Shorts picks without an agent.
 
@@ -199,6 +200,8 @@ Other MCP clients can use the same command in their JSON config. The first-run g
 Your agent can create and manage projects, read clips and transcripts, edit the script and timeline, undo and redo, plan graphics and styles, plan Shorts, write YouTube text, export subtitles, and start, check and cancel renders. Nothing is ever really deleted, and the agent doesn't render unless you ask.
 
 ## Shorts, Reels and TikTok
+
+<p align="center"><img src="docs/shorts.gif" alt="Clipcut Shorts: AI picks topics, 9:16 with captions, pick the look, render" width="800"></p>
 
 You can turn a long video into vertical clips without rebuilding anything.
 
@@ -347,8 +350,11 @@ See `docs/skylight-study.md` for the teardown of a premium AI edit that inspired
 <p align="center"><b>Follow for updates, tips and new videos</b></p>
 
 <p align="center">
-  <a href="https://x.com/aero25x"><img src="docs/buttons/x.svg" alt="X (Twitter)" height="52"></a>
-  <a href="https://t.me/just_aero_official"><img src="docs/buttons/telegram.svg" alt="Telegram" height="52"></a>
-  <a href="https://www.youtube.com/@aero25x"><img src="docs/buttons/youtube.svg" alt="YouTube" height="52"></a>
-  <a href="https://github.com/aero25x"><img src="docs/buttons/github.svg" alt="GitHub" height="52"></a>
+  <a href="https://x.com/aero25x"><img src="docs/buttons/x.svg" alt="X (Twitter)" height="38"></a>
+  <a href="https://t.me/just_aero_official"><img src="docs/buttons/telegram.svg" alt="Telegram" height="38"></a>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/@aero25x"><img src="docs/buttons/youtube.svg" alt="YouTube" height="38"></a>
+  <a href="https://github.com/aero25x"><img src="docs/buttons/github.svg" alt="GitHub" height="38"></a>
 </p>
