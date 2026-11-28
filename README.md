@@ -4,6 +4,13 @@ Clipcut is a free, self-hosted video editor built around the transcript. You dro
 
 It also has an MCP server built in. That means Claude Code (or any MCP client) can do the tedious work for you: remove retakes, plan graphics, pick Shorts, write the YouTube title and tags, and start the render.
 
+<p align="center">
+  <a href="https://github.com/Aero25x/clipcut/stargazers"><b>⭐ Star Clipcut on GitHub</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Aero25x/clipcut/issues">Report a bug or ask for a feature</a>
+</p>
+
+[![GitHub stars](https://img.shields.io/github/stars/Aero25x/clipcut?style=social)](https://github.com/Aero25x/clipcut/stargazers)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 ![Docker](https://img.shields.io/badge/runs%20in-Docker-2496ED)
 ![MCP](https://img.shields.io/badge/MCP-server%20built%20in-8A2BE2)
@@ -24,6 +31,7 @@ Your original files are never touched, and every change can be undone. If you br
 - [Shorts, Reels and TikTok](#shorts-reels-and-tiktok)
 - [Privacy and safety](#privacy-and-safety)
 - [FAQ](#faq)
+- [Support the project](#support-the-project)
 - [Keywords](#keywords)
 - [License](#license)
 - [Developer reference](#developer-reference)
@@ -221,6 +229,10 @@ It runs in Docker and was built and tested on Linux. Anything that can run Docke
 
 **Who owns the videos I make?**
 You do. The license covers the software, not your output.
+
+## Support the project
+
+If Clipcut saves you time, a star on [GitHub](https://github.com/Aero25x/clipcut) helps other creators find it. It takes one click and it is the best way to say thanks.
 
 ## Keywords
 
